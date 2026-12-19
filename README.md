@@ -16,6 +16,8 @@ chezmoi init --apply https://github.com/Giftpilz0/dotfiles.git
   change the answers with `chezmoi init --prompt`.
 - Every apply offers to run the Ansible playbook in `ansible/` (packages, COPR repos, system config).
 - Colors come from the wallpaper (DMS/matugen); the `create_*` color files are only written on a fresh machine.
+- `sandbox [cmd]` runs a command (default: bash) with bubblewrap: only the current directory is writable, `$HOME` is hidden.
+- Helix and vim config are copied to root (with sudo) whenever they change.
 - After `ya pkg add` or `ya pkg upgrade`, run `chezmoi re-add ~/.config/yazi/package.toml`.
 - `~/.claude/CLAUDE.md` imports the shared guidelines, cloned to `~/.local/share/giftpilz0-shared`.
 

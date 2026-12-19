@@ -6,5 +6,6 @@ Host github.com
 
 Host *
   AddKeysToAgent yes
+  ControlMaster auto
   ControlPath ~/.ssh/cm-%C
   ControlPersist 10m

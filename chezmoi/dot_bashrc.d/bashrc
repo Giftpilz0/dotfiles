@@ -66,53 +66,40 @@ alias rm='rm -i'
 alias cp='cp -i'
 alias mv='mv -i'
 
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
+# Keep Alt-C from .inputrc
+command -v fzf >/dev/null 2>&1 && FZF_ALT_C_COMMAND= eval "$(fzf --bash)"
+
 # Remote hosts often lack kitty's terminfo
 alias ssh='TERM=xterm-256color ssh'
 
-if [[ "$IS_CONTAINER" == true ]]; then
-    CONTAINER_INDICATOR=""
-    if [[ "$IS_TOOLBOX" == true ]]; then
-        CONTAINER_INDICATOR="[toolbox] "
-        if [[ -f /etc/profile.d/toolbox.sh ]]; then
-            source /etc/profile.d/toolbox.sh
-        fi
-    elif [[ "$IS_DISTROBOX" == true ]]; then
-        CONTAINER_INDICATOR="[distrobox] "
-    else
-        CONTAINER_INDICATOR="[container] "
-    fi
+[[ "$IS_TOOLBOX" == true && -f /etc/profile.d/toolbox.sh ]] && source /etc/profile.d/toolbox.sh
+
+if [[ -f /usr/share/git-core/contrib/completion/git-prompt.sh ]]; then
+    source /usr/share/git-core/contrib/completion/git-prompt.sh
+else
+    __git_ps1() { :; }
 fi
 
-bash_prompt() {
-    local reset="\e[0m"
-    local red="\e[1;91m"
-    local green="\e[1;32m"
-    local yellow="\e[1;33m"
-    local blue="\e[1;34m"
-    local cyan="\e[01;36m"
-    local magenta="\e[1;35m"
+# $ is red after a failed command, the directory yellow when not writable
+__prompt() {
+    local status=$?
+    local reset='\[\e[0m\]' red='\[\e[1;91m\]' yellow='\[\e[1;33m\]'
+    local blue='\[\e[1;34m\]' cyan='\[\e[1;36m\]' magenta='\[\e[1;35m\]'
 
-    local user_color="$cyan"
-    [[ $UID == 0 ]] && user_color="$red"
-
-    local container_prefix=""
-    if [[ "$IS_CONTAINER" == true ]]; then
-        if [[ "$IS_TOOLBOX" == true ]]; then
-            container_prefix="\[$magenta\][⬢ toolbox] "
-        elif [[ "$IS_DISTROBOX" == true ]]; then
-            container_prefix="\[$magenta\][⬢ distrobox] "
-        else
-            container_prefix="\[$magenta\][⬢ container] "
-        fi
+    local container=""
+    if [[ -n "${SANDBOX:-}" ]]; then container="${magenta}⬢ sandbox "
+    elif [[ "$IS_TOOLBOX" == true ]]; then container="${magenta}⬢ toolbox "
+    elif [[ "$IS_DISTROBOX" == true ]]; then container="${magenta}⬢ distrobox "
+    elif [[ "$IS_CONTAINER" == true ]]; then container="${magenta}⬢ container "
     fi
 
-    parse_git_branch() {
-        git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
-    }
+    local user=$cyan dir=$blue mark=$reset
+    ((UID == 0)) && user=$red
+    [[ -w $PWD ]] || dir=$yellow
+    ((status == 0)) || mark=$red
 
-    local dir_color="\$(if [[ -w \$PWD ]]; then echo \"\[$blue\]\"; else echo \"\[$yellow\]\"; fi)\w"
-
-    PS1="\[$green\]┌─ \[$user_color\]\u: ${container_prefix}$dir_color\[$green\]\n└─$\[$red\]\$(parse_git_branch) \[$reset\]"
+    # Branch stays a $(...) in PS1 so its text is never expanded again
+    PS1="${container}${user}\u ${dir}\w${red}\$(__git_ps1 ' (%s)')${mark} \\\$${reset} "
 }
-
-bash_prompt
+[[ " ${PROMPT_COMMAND[*]} " == *" __prompt "* ]] || PROMPT_COMMAND=(__prompt "${PROMPT_COMMAND[@]}")

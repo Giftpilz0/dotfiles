@@ -2,3 +2,9 @@
 .config/systemd/user/ssh-agent.service
 
 .config/dms/plugins/waypipeLauncher
+
+# Merged into vimrc
+.config/vim/autocmd.vim
+.config/vim/functions.vim
+.config/vim/map.vim
+.config/vim/settings.vim

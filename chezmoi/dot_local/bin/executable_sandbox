@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Usage: sandbox [command...]   (default: bash)
+# Only the current directory is writable; $HOME is hidden except caches and shell/git config.
+set -euo pipefail
+
+case "$HOME/" in "${PWD%/}/"*)
+    echo "sandbox: run it inside a project directory, not $PWD" >&2
+    exit 2
+    ;;
+esac
+(($#)) || set -- bash
+
+args=(
+    --unshare-all --share-net --die-with-parent
+    --hostname sandbox
+    --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind /sys /sys
+    --symlink usr/bin /bin --symlink usr/sbin /sbin
+    --symlink usr/lib /lib --symlink usr/lib64 /lib64
+    --proc /proc --dev /dev
+    --tmpfs /tmp --tmpfs /var/tmp --tmpfs /run
+    --tmpfs "$HOME"
+    --unsetenv SSH_AUTH_SOCK
+    --setenv SANDBOX 1
+)
+[[ -d /run/systemd/resolve ]] && args+=(--ro-bind /run/systemd/resolve /run/systemd/resolve)
+
+for path in .local/bin .gitconfig .bashrc .bashrc.d .inputrc; do
+    [[ -e "$HOME/$path" ]] && args+=(--ro-bind "$HOME/$path" "$HOME/$path")
+done
+
+# Download/build caches only; never bin dirs, which run outside the sandbox later
+for dir in .cache/go-build .cache/uv .cache/pip .local/share/uv go/pkg/mod .npm .bun/install/cache .cargo/registry; do
+    [[ -d "$HOME/$dir" ]] && args+=(--bind "$HOME/$dir" "$HOME/$dir")
+done
+
+exec bwrap "${args[@]}" --bind "$PWD" "$PWD" --chdir "$PWD" -- "$@"

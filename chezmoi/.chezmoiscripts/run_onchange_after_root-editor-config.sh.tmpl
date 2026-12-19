@@ -1,0 +1,18 @@
+{{ if ne .chezmoi.username "root" -}}
+#!/usr/bin/env bash
+# Reruns when these change:
+# helix config: {{ include "dot_config/helix/config.toml" | sha256sum }}
+# helix languages: {{ include "dot_config/helix/languages.toml" | sha256sum }}
+# helix theme: {{ include "dot_config/helix/themes/zed_onedark_modified.toml" | sha256sum }}
+# vimrc: {{ include "dot_config/vim/vimrc" | sha256sum }}
+set -euo pipefail
+
+command -v gum >/dev/null 2>&1 || exit 0
+
+gum log --level info "Copying Helix and vim config to root…"
+for app in helix vim; do
+    sudo mkdir -p "/root/.config/${app}"
+    sudo cp -rT "${HOME}/.config/${app}" "/root/.config/${app}"
+done
+gum log --level info "Root editor config updated."
+{{ end -}}

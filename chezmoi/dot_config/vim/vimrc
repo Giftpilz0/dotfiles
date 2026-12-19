@@ -1,4 +1,24 @@
-source $HOME/.config/vim/settings.vim
-source $HOME/.config/vim/map.vim
-source $HOME/.config/vim/functions.vim
-source $HOME/.config/vim/autocmd.vim
+set nocompatible
+set number
+set nowrap
+set nomodeline
+set mouse=a
+set list listchars=tab:>-,trail:·,nbsp:+
+set wildmenu wildmode=longest:full,full
+set ignorecase smartcase
+set autoindent expandtab shiftwidth=2 softtabstop=2 tabstop=2
+set backspace=indent,eol,start
+
+nnoremap <C-Left> :bp<CR>
+nnoremap <C-Right> :bn<CR>
+
+autocmd BufWritePre * :%s/\s\+$//e
+
+" vim-minimal skips this
+if 1
+  filetype plugin indent on
+  syntax enable
+  set background=dark
+  set hlsearch incsearch
+  set viminfofile=NONE
+endif
