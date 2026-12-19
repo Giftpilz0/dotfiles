@@ -122,7 +122,7 @@
   },
   "fontFamily": "Adwaita Sans",
   "monoFontFamily": "Maple Mono",
-  "acMonitorTimeout": 1800,
+  "acMonitorTimeout": 900,
   "acLockTimeout": 300,
   "acSuspendTimeout": 3600,
   "acProfileName": "1",
@@ -316,6 +316,12 @@
     },
     "dms_clipboard_search": {
       "trigger": "cb"
+    },
+    "dms_qr_generator": {
+      "trigger": "qrg"
+    },
+    "dms_power": {
+      "trigger": "pw"
     }
   },
   "barInsetPaddingSyncAll": true,
@@ -333,6 +339,7 @@
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
+      "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 48,
@@ -415,7 +422,7 @@
     },
     {
       "id": "weather",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "wellbeing",
@@ -433,11 +440,6 @@
       "h": 1,
       "col": 0,
       "row": 0
-    },
-    {
-      "id": "weather",
-      "w": 1,
-      "h": 1
     },
     {
       "id": "notifications",

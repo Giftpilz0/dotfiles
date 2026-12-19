@@ -1,6 +1,6 @@
 // Workaround (doesnt work when included as file (conflicts))
 layout {
-    center-focused-column "on-overflow"
+    center-focused-column "never"
     always-center-single-column
     empty-workspace-above-first
     default-column-display "normal"
