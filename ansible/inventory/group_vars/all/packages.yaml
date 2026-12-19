@@ -54,6 +54,12 @@ packages_additional_package:
   - tuned-ppd
   - zram-generator-defaults
   - zstd
+  # LibreOffice
+  - google-carlito-fonts
+  - google-crosextra-caladea-fonts
+  - liberation-mono-fonts
+  - liberation-sans-fonts
+  - liberation-serif-fonts
   # yazi
   - 7zip
   - fd-find
