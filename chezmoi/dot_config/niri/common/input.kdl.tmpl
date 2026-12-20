@@ -1,8 +1,7 @@
 input {
     keyboard {
         xkb {
-            layout "us,de"
-            // layout "de"
+            layout "{{ get . "keyboard" | default "us,de" }}"
             // variant ""
             // options ""
             // model ""

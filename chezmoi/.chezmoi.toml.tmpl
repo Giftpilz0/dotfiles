@@ -1,8 +1,14 @@
 {{- $name := promptStringOnce . "name" "Git user.name" -}}
 {{- $email := promptStringOnce . "email" "Git user.email" -}}
 {{- $peripheralctl := promptBoolOnce . "peripheralctl" "Install peripheralctl (Razer mice and VIA keyboards)" false -}}
+{{- $desktop := promptChoiceOnce . "desktop" "Desktop (niri: scrolling tiling, labwc: stacking windows)" (list "niri" "labwc") "niri" -}}
+{{- $keyboard := promptStringOnce . "keyboard" "Keyboard layouts, first is default" "us,de" -}}
+{{- $textScale := promptStringOnce . "textScale" "Text scale (sharp, unlike fractional display scaling)" "1.0" -}}
 
 [data]
     name = {{ $name | quote }}
     email = {{ $email | quote }}
     peripheralctl = {{ $peripheralctl }}
+    desktop = {{ $desktop | quote }}
+    keyboard = {{ $keyboard | quote }}
+    textScale = {{ $textScale | quote }}

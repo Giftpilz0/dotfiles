@@ -1,0 +1,31 @@
+{{- /* The base is DMS's own file, saved with `just re-add`; labwc and text scale are patched in here */ -}}
+{{- $base := include ".chezmoitemplates/dms-settings.json" -}}
+{{- $labwc := eq (get . "desktop") "labwc" -}}
+{{- $textScale := get . "textScale" | default "1.0" -}}
+{{- if and (not $labwc) (eq $textScale "1.0") -}}
+{{ $base }}
+{{- else -}}
+{{- $s := fromJson $base -}}
+{{- if ne $textScale "1.0" -}}
+{{- $_ := set $s "fontScale" (float64 $textScale) -}}
+{{- end -}}
+{{- if $labwc -}}
+{{- /* Bottom taskbar with pinned and running apps instead of workspaces */ -}}
+{{- $_ := set $s "desktopContextMenu" "on" -}}
+{{- $bar := index $s.barConfigs 0 -}}
+{{- $_ := set $bar "position" 1 -}}
+{{- $_ := set $bar "attachToScreenEdge" true -}}
+{{- $_ := set $bar "squareCorners" true -}}
+{{- $_ := set $bar "iconScale" 1.25 -}}
+{{- $left := list -}}
+{{- range $bar.leftWidgets -}}
+{{- if and (kindIs "map" .) (eq .id "workspaceSwitcher") -}}
+{{- $left = append $left (dict "id" "appsDock" "enabled" true) -}}
+{{- else -}}
+{{- $left = append $left . -}}
+{{- end -}}
+{{- end -}}
+{{- $_ := set $bar "leftWidgets" $left -}}
+{{- end -}}
+{{ toPrettyJson $s }}
+{{- end -}}

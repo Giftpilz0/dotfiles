@@ -6,7 +6,7 @@ repos:
       - id: check-case-conflict
       - id: end-of-file-fixer
         # Written by DMS itself
-        exclude: ^chezmoi/dot_config/(dms|niri/dms)/
+        exclude: ^chezmoi/(dot_config/(dms|niri/dms)/|\.chezmoitemplates/dms-settings\.json$)
       - id: trailing-whitespace
 
   - repo: https://github.com/executablebooks/mdformat

@@ -9,3 +9,8 @@ output_path = '~/.config/kitty/matugen/colors.conf'
 [templates.yazi]
 input_path = '~/.config/matugen/templates/yazi-theme.toml'
 output_path = '~/.config/yazi/theme.toml'
+
+[templates.labwc]
+input_path = '~/.config/matugen/templates/labwc-themerc'
+output_path = '~/.config/labwc/themerc-override'
+post_hook = 'sh -c "[ -n \"$LABWC_PID\" ] && labwc --reconfigure || true"'

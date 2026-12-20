@@ -81,6 +81,9 @@ packages_additional_package:
   - kitty
   - xdg-desktop-portal-gnome
   - xwayland-satellite
+  # labwc session
+  - labwc
+  - labwc-session
   # Copr
   - dms
   - dux-calendar

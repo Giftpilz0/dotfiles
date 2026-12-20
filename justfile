@@ -18,3 +18,12 @@ check: lint
 # Apply this checkout with chezmoi (also runs the Ansible playbook)
 deploy *args:
     chezmoi --source {{justfile_directory()}} apply {{args}}
+
+# Copy config changed by apps and DMS back into the repo
+re-add:
+    chezmoi --source {{justfile_directory()}} re-add
+    if chezmoi --source {{justfile_directory()}} data | jq -e '(.desktop // "niri") == "niri" and (.textScale // "1.0") == "1.0"' >/dev/null; then \
+        cp ~/.config/dms/settings.json {{justfile_directory()}}/chezmoi/.chezmoitemplates/dms-settings.json; \
+    else \
+        echo "Skipped DMS settings: generated here (labwc or text scale), save them on a niri machine"; \
+    fi

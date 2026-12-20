@@ -3,7 +3,7 @@
 [![ci](https://github.com/Giftpilz0/dotfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/Giftpilz0/dotfiles/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Fedora Workstation dotfiles (niri + DankMaterialShell) and provisioning, with chezmoi and Ansible.
+Fedora Workstation dotfiles (niri or labwc + DankMaterialShell) and provisioning, with chezmoi and Ansible.
 
 ## Usage
 
@@ -12,8 +12,11 @@ sudo dnf install -y chezmoi
 chezmoi init --apply https://github.com/Giftpilz0/dotfiles.git
 ```
 
-- The first init asks for git name, email and whether to install [peripheralctl](https://github.com/Giftpilz0/peripheralctl);
-  change the answers with `chezmoi init --prompt`.
+- The first init asks for git name, email, whether to install [peripheralctl](https://github.com/Giftpilz0/peripheralctl),
+  the desktop, keyboard layouts and text scale; change the answers with `chezmoi init --prompt`.
+- Desktop `labwc` is for people who prefer classic stacking windows: same DMS shell and keys,
+  with a bottom taskbar instead of workspaces. Pick the labwc session once in the greeter.
+- `just re-add` copies config changed by apps and DMS back into the repo.
 - Every apply offers to run the Ansible playbook in `ansible/` (packages, COPR repos, system config).
 - Colors come from the wallpaper (DMS/matugen); the `create_*` color files are only written on a fresh machine.
 - `sandbox [cmd]` runs a command (default: bash) with bubblewrap: only the current directory is writable, `$HOME` is hidden.

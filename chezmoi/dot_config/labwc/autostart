@@ -1,0 +1,4 @@
+# labwc only exports a few variables itself; apps started by DMS need the Qt ones too
+systemctl --user import-environment QT_QPA_PLATFORM QT_QPA_PLATFORMTHEME QT_QPA_PLATFORMTHEME_QT6
+# Starts DMS and the other graphical-session.target units, like niri.service does
+systemctl --user --no-block start labwc-session.target

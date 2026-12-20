@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<!-- Same keys as niri/dms/binds.kdl; niri-only actions (columns, workspaces) are left out -->
+<labwc_config>
+  <theme>
+    <cornerRadius>12</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+    </titlebar>
+    <font>
+      <name>Adwaita Sans</name>
+      <size>11</size>
+    </font>
+  </theme>
+
+  <desktops number="1" />
+
+  <keyboard>
+    <default />
+
+    <!-- System -->
+    <keybind key="W-Tab"><action name="NextWindow" /></keybind>
+    <keybind key="W-a"><action name="Execute" command="dms ipc call control-center toggle" /></keybind>
+
+    <!-- Launchers -->
+    <keybind key="W-t"><action name="Execute" command="kitty" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="kitty" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="firefox" /></keybind>
+    <keybind key="W-d"><action name="Execute" command="nautilus" /></keybind>
+    <keybind key="A-space"><action name="Execute" command="dms ipc call spotlight openQuery 'ssh '" /></keybind>
+    <keybind key="W-A-space"><action name="Execute" command="dms ipc call spotlight openQuery '~ '" /></keybind>
+    <keybind key="W-p"><action name="Execute" command="dms ipc call spotlight openQuery '~ '" /></keybind>
+    <keybind key="W-S-space"><action name="Execute" command="dms ipc call spotlight toggleWith files" /></keybind>
+    <keybind key="W-space"><action name="Execute" command="dms ipc call spotlight toggle" /></keybind>
+    <!-- Super alone, like the Windows start menu -->
+    <keybind key="Super_L" onRelease="yes"><action name="Execute" command="dms ipc call spotlight toggle" /></keybind>
+    <keybind key="W-v"><action name="Execute" command="dms ipc call clipboard toggle" /></keybind>
+    <keybind key="W-m"><action name="Execute" command="dms ipc call processlist focusOrToggle" /></keybind>
+    <keybind key="W-x"><action name="Execute" command="dms ipc call powermenu toggle" /></keybind>
+    <keybind key="W-y"><action name="Execute" command="dms ipc call dankdash wallpaper" /></keybind>
+    <keybind key="W-n"><action name="Execute" command="dms ipc call notifications toggle" /></keybind>
+    <keybind key="W-S-n"><action name="Execute" command="dms ipc call notepad toggle" /></keybind>
+    <keybind key="W-S-c"><action name="Execute" command="dms ipc call color-picker toggle" /></keybind>
+
+    <!-- Security -->
+    <keybind key="W-l"><action name="Execute" command="dms ipc call lock lock" /></keybind>
+    <keybind key="W-S-e"><action name="Exit" /></keybind>
+    <keybind key="C-A-Delete"><action name="Execute" command="dms ipc call processlist focusOrToggle" /></keybind>
+
+    <!-- Audio and brightness -->
+    <keybind key="XF86AudioRaiseVolume" allowWhenLocked="yes"><action name="Execute" command="dms ipc call audio increment 3" /></keybind>
+    <keybind key="XF86AudioLowerVolume" allowWhenLocked="yes"><action name="Execute" command="dms ipc call audio decrement 3" /></keybind>
+    <keybind key="XF86AudioMute" allowWhenLocked="yes"><action name="Execute" command="dms ipc call audio mute" /></keybind>
+    <keybind key="XF86AudioMicMute" allowWhenLocked="yes"><action name="Execute" command="dms ipc call audio micmute" /></keybind>
+    <keybind key="XF86AudioPause" allowWhenLocked="yes"><action name="Execute" command="dms ipc call mpris playPause" /></keybind>
+    <keybind key="XF86AudioPlay" allowWhenLocked="yes"><action name="Execute" command="dms ipc call mpris playPause" /></keybind>
+    <keybind key="XF86AudioPrev" allowWhenLocked="yes"><action name="Execute" command="dms ipc call mpris previous" /></keybind>
+    <keybind key="XF86AudioNext" allowWhenLocked="yes"><action name="Execute" command="dms ipc call mpris next" /></keybind>
+    <keybind key="XF86MonBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="dms ipc call brightness increment 5 ''" /></keybind>
+    <keybind key="XF86MonBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="dms ipc call brightness decrement 5 ''" /></keybind>
+
+    <!-- Windows -->
+    <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="W-f"><action name="ToggleMaximize" /></keybind>
+    <keybind key="W-S-f"><action name="ToggleFullscreen" /></keybind>
+    <keybind key="W-c"><action name="AutoPlace" policy="center" /></keybind>
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left" combine="yes" /></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right" combine="yes" /></keybind>
+    <keybind key="W-Up"><action name="SnapToEdge" direction="up" combine="yes" /></keybind>
+    <keybind key="W-Down"><action name="SnapToEdge" direction="down" combine="yes" /></keybind>
+    <keybind key="W-S-Left"><action name="MoveToEdge" direction="left" /></keybind>
+    <keybind key="W-S-Right"><action name="MoveToEdge" direction="right" /></keybind>
+    <keybind key="W-S-Up"><action name="MoveToEdge" direction="up" /></keybind>
+    <keybind key="W-S-Down"><action name="MoveToEdge" direction="down" /></keybind>
+
+    <!-- Monitors -->
+    <keybind key="W-A-Left"><action name="FocusOutput" direction="left" /></keybind>
+    <keybind key="W-A-Right"><action name="FocusOutput" direction="right" /></keybind>
+    <keybind key="W-S-C-Left"><action name="MoveToOutput" direction="left" /></keybind>
+    <keybind key="W-S-C-Right"><action name="MoveToOutput" direction="right" /></keybind>
+    <keybind key="W-S-C-Up"><action name="MoveToOutput" direction="up" /></keybind>
+    <keybind key="W-S-C-Down"><action name="MoveToOutput" direction="down" /></keybind>
+
+    <!-- Screenshots -->
+    <keybind key="Print"><action name="Execute" command="dms screenshot draw" /></keybind>
+    <keybind key="S-Print"><action name="Execute" command="dms screenshot full" /></keybind>
+    <keybind key="A-Print"><action name="Execute" command="dms screenshot window" /></keybind>
+
+    <!-- System controls -->
+    <keybind key="W-Escape" overrideInhibition="yes"><action name="ToggleKeybinds" /></keybind>
+    <keybind key="W-S-p"><action name="Execute" command="dms dpms off" /></keybind>
+  </keyboard>
+
+  <mouse>
+    <default />
+    <!-- The desktop menu comes from DMS -->
+    <context name="Root">
+      <mousebind button="Left" action="Press"><action name="None" /></mousebind>
+      <mousebind button="Right" action="Press"><action name="None" /></mousebind>
+      <mousebind button="Middle" action="Press"><action name="None" /></mousebind>
+      <mousebind direction="Up" action="Scroll"><action name="None" /></mousebind>
+      <mousebind direction="Down" action="Scroll"><action name="None" /></mousebind>
+    </context>
+  </mouse>
+
+  <!-- DMS windows draw their own titlebar -->
+  <windowRules>
+    <windowRule identifier="dev.duxlabs.shell" serverDecoration="no" />
+  </windowRules>
+
+  <!-- Same as niri/common/input.kdl -->
+  <libinput>
+    <device category="touchpad">
+      <tap>yes</tap>
+      <tapAndDrag>yes</tapAndDrag>
+      <dragLock>yes</dragLock>
+      <naturalScroll>yes</naturalScroll>
+      <disableWhileTyping>yes</disableWhileTyping>
+      <clickMethod>clickfinger</clickMethod>
+      <scrollMethod>twoFinger</scrollMethod>
+      <middleEmulation>yes</middleEmulation>
+    </device>
+    <device category="default">
+      <pointerSpeed>-0.5</pointerSpeed>
+    </device>
+  </libinput>
+</labwc_config>
