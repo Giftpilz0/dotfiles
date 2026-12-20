@@ -1,16 +1,4 @@
 window-rule {
-    clip-to-geometry true
-    draw-border-with-background false
-    geometry-corner-radius 10
-    tiled-state true
-}
-
-window-rule {
-    match app-id=r#"org.quickshell$"#
-    open-floating true
-}
-
-window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"firefox$"# title=r#"E-Mail "#
     match app-id=r#"firefox$"# title=r#"Rainbow "#
@@ -32,10 +20,8 @@ window-rule {
     open-floating true
 }
 
-
 window-rule {
-    match app-id=r#"org.quickshell$"#
-    match app-id=r#"com.danklinux.dms$"#
+    match app-id=r#"^dev\.duxlabs\.shell$"#
     open-floating true
 }
 

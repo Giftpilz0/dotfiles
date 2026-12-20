@@ -216,19 +216,43 @@
           "enabled": true
         },
         {
-          "id": "cpuTemp",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "temp"
+              ]
+            }
+          ]
         },
         {
-          "id": "cpuUsage",
-          "enabled": true
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true,
-          "showSwap": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "id": "keyboard_layout_name",
@@ -325,9 +349,8 @@
     }
   },
   "barInsetPaddingSyncAll": true,
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 38,
-  "animationDuration": 500,
   "dockConfigs": [
     {
       "id": "dock",
@@ -346,6 +369,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 0.85,
       "followInterfaceStyle": false,
@@ -353,10 +377,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -401,9 +427,6 @@
       ]
     }
   ],
-  "popoutAnimationDuration": 300,
-  "modalAnimationDuration": 300,
-  "notificationAnimationDuration": 400,
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
@@ -463,5 +486,20 @@
       "row": 3
     }
   ],
-  "matugenSpec": "2025"
+  "matugenSpec": "2025",
+  "controlCenterColumns": 8,
+  "appDrawerSectionViewModes": {
+    "apps": "grid"
+  },
+  "spotlightSectionViewModes": {
+    "apps": "grid"
+  },
+  "blurEnabled": false,
+  "batteryMonitorTimeout": 300,
+  "batteryLockTimeout": 300,
+  "batterySuspendTimeout": 1800,
+  "enableFprint": true,
+  "clipboardEnterToPaste": true,
+  "popupTransparency": 1,
+  "blurredWallpaperLayer": true
 }

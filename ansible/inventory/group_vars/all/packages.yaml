@@ -37,6 +37,7 @@ packages_additional_package:
   - helix
   - htop
   - jq
+  - kf6-kimageformats
   - keepassxc
   - kernel-modules-extra
   - nautilus
@@ -82,9 +83,13 @@ packages_additional_package:
   - xwayland-satellite
   # Copr
   - dms
-  - dms-greeter
-  - danksearch
-  - dankcalendar-git
+  - dux-calendar
+  - dux-edit
+  - dux-files
+  - dux-gop
+  - dux-greeter
+  - dux-icons
+  - dux-search
   - matugen-git
   - niri-git
   - waypipe-git
