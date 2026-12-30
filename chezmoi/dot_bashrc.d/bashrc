@@ -62,9 +62,12 @@ export PATH
 alias ll='ls -l'
 alias la='ls -a'
 alias ..='cd ..'
-alias rm='rm -i'
-alias cp='cp -i'
-alias mv='mv -i'
+# Coding agents can't answer the prompts and get stuck
+if [[ -t 0 && -z "${CLAUDECODE:-}" ]]; then
+    alias rm='rm -i'
+    alias cp='cp -i'
+    alias mv='mv -i'
+fi
 
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
 # Keep Alt-C from .inputrc
