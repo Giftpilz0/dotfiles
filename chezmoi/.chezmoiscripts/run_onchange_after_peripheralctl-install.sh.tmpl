@@ -1,10 +1,9 @@
-{{ if and (ne .chezmoi.username "root") (get . "peripheralctl") -}}
+{{ if get . "peripheralctl" -}}
 #!/usr/bin/env bash
 # Reruns when the downloaded binary changes (picked up on the apply after the download):
 # peripheralctl hash: {{ output "sh" "-c" "sha256sum \"$HOME/.local/bin/peripheralctl\" 2>/dev/null || true" | trim }}
 set -euo pipefail
 
-command -v gum >/dev/null 2>&1 || exit 0
 PERIPHERALCTL="${HOME}/.local/bin/peripheralctl"
 [[ -x "${PERIPHERALCTL}" ]] || exit 0
 

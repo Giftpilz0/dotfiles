@@ -54,7 +54,7 @@ if [[ "$SSH_AUTH_SOCK" == "$ssh_agent_sock" ]] && command -v ssh-agent >/dev/nul
 fi
 unset ssh_agent_sock
 
-for dir in "$HOME/bin" "$HOME/.local/bin" "$HOME/.config/common/bin" "$HOME/.cargo/bin" "$HOME/go/bin"; do
+for dir in "$HOME/bin" "$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/go/bin"; do
     [[ ":$PATH:" != *":$dir:"* ]] && PATH="$dir:$PATH"
 done
 export PATH

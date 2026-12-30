@@ -1,8 +1,6 @@
-{{ if ne .chezmoi.username "root" -}}
 #!/usr/bin/env bash
 set -euo pipefail
 
-command -v gum   >/dev/null 2>&1 || exit 0
 command -v dconf >/dev/null 2>&1 || exit 0
 
 # Needs the user dbus session
@@ -14,4 +12,3 @@ DCONF_SETTINGS="${HOME}/.local/share/gnome-settings/dconf.ini"
 gum log --level info "Applying dconf settings…"
 dconf load / < "${DCONF_SETTINGS}"
 gum log --level info "dconf settings applied."
-{{ end -}}

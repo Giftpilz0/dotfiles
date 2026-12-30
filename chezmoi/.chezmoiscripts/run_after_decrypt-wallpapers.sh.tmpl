@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+KEY="${HOME}/.ssh/id_ed25519_general"
+ARCHIVE="{{ .chezmoi.sourceDir }}/dot_config/wallpapers/private.tar.age"
+STAMP="${XDG_STATE_HOME:-${HOME}/.local/state}/private-wallpapers.sha256"
+
+[[ -f "${KEY}" && -t 0 && -t 1 ]] || exit 0
+command -v age >/dev/null 2>&1 &&
+# Only ask again when the archive changed
+sha256sum --status -c "${STAMP}" 2>/dev/null && exit 0
+
+gum confirm "Decrypt private wallpapers?" \
+    || { gum log --level info "Skipped private wallpapers."; exit 0; }
+
+mkdir -p "${HOME}/.config/wallpapers" "${STAMP%/*}"
+age -d -i "${KEY}" "${ARCHIVE}" | tar -x -C "${HOME}/.config/wallpapers" \
+    || { gum log --level warn "Could not decrypt private wallpapers."; exit 0; }
+sha256sum "${ARCHIVE}" > "${STAMP}"
+gum log --level info "Private wallpapers decrypted."

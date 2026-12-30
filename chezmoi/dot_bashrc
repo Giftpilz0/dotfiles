@@ -10,7 +10,3 @@ if [ -d ~/.bashrc.d ]; then
     done
 fi
 unset rc
-
-if command -v ujust &>/dev/null; then
-    source <(ujust --completions bash 2>/dev/null) 2>/dev/null || true
-fi

@@ -27,3 +27,8 @@ re-add:
     else \
         echo "Skipped DMS settings: generated here (labwc or text scale), save them on a niri machine"; \
     fi
+
+# Encrypt ~/.config/wallpapers/private-* into the repo with the SSH key
+encrypt-wallpapers:
+    cd ~/.config/wallpapers && tar -c --owner=0 --group=0 private-* \
+        | age -R ~/.ssh/id_ed25519_general.pub -o {{justfile_directory()}}/chezmoi/dot_config/wallpapers/private.tar.age

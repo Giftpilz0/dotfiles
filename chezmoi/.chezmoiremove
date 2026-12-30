@@ -1,10 +1,2 @@
-# Replaced by the ssh-agent.socket unit shipped by openssh-clients
-.config/systemd/user/ssh-agent.service
-
-.config/dms/plugins/waypipeLauncher
-
-# Merged into vimrc
-.config/vim/autocmd.vim
-.config/vim/functions.vim
-.config/vim/map.vim
-.config/vim/settings.vim
+# Replaced by JPEG XL versions
+.config/wallpapers/[1-4].jpg

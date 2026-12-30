@@ -16,9 +16,11 @@ packages_additional_package:
   - "@printing"
   - langpacks-de
   - langpacks-en
+  - age
   - ansible
   - audit
   - bolt
+  - bubblewrap
   - dbus-daemon
   - distribution-gpg-keys
   - fastfetch
@@ -37,9 +39,11 @@ packages_additional_package:
   - helix
   - htop
   - jq
+  - just
   - kf6-kimageformats
   - keepassxc
   - kernel-modules-extra
+  - libjxl-utils
   - nautilus
   - NetworkManager-openconnect
   - NetworkManager-tui
@@ -53,6 +57,7 @@ packages_additional_package:
   - tree
   - tuned
   - tuned-ppd
+  - uv
   - zram-generator-defaults
   - zstd
   # LibreOffice

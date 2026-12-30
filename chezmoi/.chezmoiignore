@@ -1,0 +1,5 @@
+.config/wallpapers/README.md
+.config/wallpapers/private.tar.age
+{{- if eq .chezmoi.username "root" }}
+.chezmoiscripts/**
+{{- end }}

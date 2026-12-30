@@ -349,7 +349,7 @@
     }
   },
   "barInsetPaddingSyncAll": true,
-  "configVersion": 52,
+  "configVersion": 55,
   "radiusStrength": 38,
   "dockConfigs": [
     {
@@ -501,5 +501,7 @@
   "enableFprint": true,
   "clipboardEnterToPaste": true,
   "popupTransparency": 1,
-  "blurredWallpaperLayer": true
+  "blurredWallpaperLayer": true,
+  "reduceMotion": false,
+  "mouseAccelSpeed": -0.5
 }
