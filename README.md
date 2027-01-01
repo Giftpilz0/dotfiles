@@ -20,7 +20,7 @@ chezmoi init --apply https://github.com/Giftpilz0/dotfiles.git
 - Every apply offers to run the Ansible playbook in `ansible/` (packages, COPR repos, system config).
 - Colors come from the wallpaper: DMS/matugen generates them on start, along with most of `niri/dms/`.
 - Apply offers to decrypt the private wallpapers if `~/.ssh/id_ed25519_general` exists.
-  `just encrypt-wallpapers` packs `~/.config/wallpapers/private-*` back into the repo.
+  `just encrypt-wallpapers` converts `~/.config/wallpapers/private-*` to JPEG XL and packs them back into the repo.
 - `sandbox [cmd]` runs a command (default: bash) with bubblewrap: only the current directory is writable, `$HOME` is hidden.
 - Helix and vim config are copied to root (with sudo) whenever they change.
 - After `ya pkg add` or `ya pkg upgrade`, run `chezmoi re-add ~/.config/yazi/package.toml`.
